@@ -1,0 +1,6 @@
+{
+  "name": "QueueLess",
+  "description": "Scan QR, order food, pay once, and skip the queue. A full-stack platform for instant food ordering and vendor management.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["QR Code Scanning", "Real-time Order Tracking", "Vendor Management", "Payment Integration"]
+}

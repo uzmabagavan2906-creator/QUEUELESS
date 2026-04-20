@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "User account information and roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "vendor", "admin"] },
+        "favorites": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "stall": {
+      "title": "Stall",
+      "description": "Food stall information and its menu",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "prepTimeMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["unverified", "verified"] },
+        "totalOrders": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "menu": { "type": "array" }
+      },
+      "required": ["id", "name", "vendorId", "phone", "status"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "Customer food order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "number": { "type": "integer" },
+        "stallId": { "type": "string" },
+        "userId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "preparing", "ready", "delivered", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "total": { "type": "number" },
+        "pickupTime": { "type": "integer" }
+      },
+      "required": ["id", "stallId", "userId", "status", "paymentStatus", "total"]
+    },
+    "review": {
+      "title": "Review",
+      "description": "Customer feedback for a stall",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "stallId": { "type": "string" },
+        "userId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "orderId": { "type": "string" }
+      },
+      "required": ["id", "stallId", "userId", "rating", "orderId"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "user", "description": "User profiles" },
+    "/stalls/{stallId}": { "schema": "stall", "description": "Vendor stalls" },
+    "/orders/{orderId}": { "schema": "order", "description": "Customer orders" },
+    "/reviews/{reviewId}": { "schema": "review", "description": "Stall reviews" }
+  }
+}
